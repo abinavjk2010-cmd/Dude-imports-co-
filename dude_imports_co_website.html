@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dude Imports Co. | Imported Drinks</title>
+<style>
+:root{--navy:#10244a;--deep:#07152e;--sun:#ffb52e;--orange:#e86b35;--sand:#fff4dc;--ink:#142443;--muted:#66738a;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--sand);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}button,a{cursor:pointer}a{color:inherit}
+header{position:sticky;top:0;z-index:10;background:var(--deep);color:white;box-shadow:0 5px 20px #07152e22}
+.nav{max-width:1150px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-weight:1000;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:-1px;color:var(--sun);text-decoration:none}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav a,nav button{border:0;background:transparent;color:white;text-decoration:none;padding:10px 13px;border-radius:30px;font-weight:700}nav a:hover,nav button:hover,.active{background:var(--sun);color:var(--deep)}
+main{min-height:65vh}.hero{background:linear-gradient(130deg,#e86b35,#ffb52e);padding:75px 20px 85px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#fff5dc66;left:50%;bottom:-330px;transform:translateX(-50%)}
+.hero h1{font-size:clamp(3rem,9vw,6.5rem);line-height:.92;letter-spacing:-3px;margin:0 auto;max-width:900px;color:var(--deep);font-weight:1000}
+.hero p{font-size:clamp(1rem,2.5vw,1.25rem);font-weight:700;max-width:650px;margin:24px auto}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.btn{border:0;border-radius:30px;padding:13px 22px;background:var(--navy);color:white;font-weight:800;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px}
+.btn:hover{filter:brightness(1.15)}.btn.gold{background:var(--sun);color:var(--deep)}.btn.light{background:white;color:var(--navy)}.btn.small{padding:9px 15px;font-size:.9rem}
+.features{background:var(--navy);color:white;padding:28px 20px}.feature-wrap{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.feature{border-top:4px solid var(--sun);padding-top:14px}.feature h3{font-size:1.4rem;margin:0 0 8px}.feature p{margin:0;color:#e3e8f1;line-height:1.5}
+.wrap{max-width:1150px;margin:auto;padding:38px 20px 55px}.page-title{font-size:clamp(2.3rem,5vw,3.5rem);margin:0 0 8px;color:var(--deep);font-weight:1000;letter-spacing:-1px}.sub{color:var(--muted);margin:0 0 22px;line-height:1.5}
+.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tab{border:2px solid var(--navy);border-radius:30px;padding:9px 16px;background:transparent;color:var(--navy);font-weight:800}.tab.selected{background:var(--navy);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.product{background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #10244a12;display:flex;flex-direction:column;border-bottom:5px solid var(--orange)}
+.product-art{height:210px;background:linear-gradient(145deg,#fff0c9,#ffd16d);display:grid;place-items:center;overflow:hidden}.product-art svg{height:185px;max-width:90%;filter:drop-shadow(0 12px 8px #07152e24)}
+.product-body{padding:17px;display:flex;flex-direction:column;flex:1}.product h3{font-size:1.35rem;margin:0 0 7px;color:var(--deep)}.product p{color:var(--muted);line-height:1.45;margin:0 0 15px;flex:1}.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-weight:900;font-size:1.3rem}
+.panel{background:white;border-radius:18px;padding:22px;box-shadow:0 8px 25px #10244a12}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px;font-weight:700}.field.full{grid-column:1/-1}.field input,.field select,.field textarea,.field-control{width:100%;padding:12px;border:2px solid #10244a33;border-radius:9px;background:#fff;color:var(--ink)}.field textarea{resize:vertical}.total{font-size:1.7rem;font-weight:900;color:var(--deep);padding:12px 0}
+.notice{background:#fff4dc;border-left:4px solid var(--orange);padding:12px 14px;border-radius:8px;color:#593b25;line-height:1.45}
+footer{background:var(--deep);color:white;text-align:center;padding:28px 20px;margin-top:20px}footer strong{display:block;color:var(--sun);font-size:1.5rem;margin-bottom:8px}footer a{color:white}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.admin-list{display:grid;gap:12px;margin-top:18px}.admin-row{display:grid;grid-template-columns:1.5fr .8fr .7fr auto;gap:10px;align-items:center;border:1px solid #e1e5ed;padding:12px;border-radius:12px}.admin-row input{min-width:0;padding:9px;border:1px solid #ccd3df;border-radius:8px;width:100%}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:var(--navy);color:white;padding:18px;border-radius:12px}.stat b{display:block;color:var(--sun);font-size:1.8rem}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-wrap{grid-template-columns:1fr}.admin-row{grid-template-columns:1fr 1fr}.admin-row .admin-name{grid-column:1/-1}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{justify-content:center}.hero{padding:55px 16px 75px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="brand" href="#home">Dude Imports Co.</a>
+<nav aria-label="Main navigation">
+<a href="#home" data-nav="home">Home</a><a href="#catalog" data-nav="catalog">Catalog</a><a href="#order" data-nav="order">Order</a><a href="#about" data-nav="about">About</a><button id="adminNav" type="button">Admin</button>
+</nav></div></header>
+<main>
+<section id="home" data-page>
+<div class="hero"><h1>RARE CANS.<br>BIG FLAVOURS.</h1><p>Discover imported energy drinks and soft drinks. Choose your favourites and send your order directly on WhatsApp.</p><div class="actions"><a class="btn" href="#catalog">Browse the catalog</a><a class="btn light" href="#order">Place an order</a></div></div>
+<div class="features"><div class="feature-wrap">
+<div class="feature"><h3>Imported drinks</h3><p>Explore selected imported drinks and exciting flavours.</p></div>
+<div class="feature"><h3>Simple ordering</h3><p>Choose your item, quantity and delivery preference.</p></div>
+<div class="feature"><h3>Order by WhatsApp</h3><p>Confirm availability, final price and delivery directly with us.</p></div>
+</div></div></section>
+<section id="catalog" data-page class="hidden"><div class="wrap"><h2 class="page-title">Our Catalog</h2><p class="sub">Prices are indicative. Stock and final price are confirmed on WhatsApp.</p><div id="tabs" class="tabs"></div><div id="grid" class="grid"></div></div></section>
+<section id="order" data-page class="hidden"><div class="wrap"><h2 class="page-title">Place your order</h2><p class="sub">Fill in your details. WhatsApp will open with your order message ready to send.</p>
+<form id="orderForm" class="panel form-grid">
+<label class="field">Your name<input name="name" required autocomplete="name"></label>
+<label class="field">Phone number<input name="phone" type="tel" required pattern="[0-9+ ]{10,15}" placeholder="10-digit mobile number"></label>
+<label class="field">Category<select id="category" required></select></label>
+<label class="field">Item<select id="item" required></select></label>
+<label class="field">Quantity<input name="qty" type="number" min="1" max="100" value="1" required></label>
+<label class="field"><span id="optionLabel">Pack size</span><select id="option"><option>Single can</option><option>Pack of 6 (if available)</option><option>Pack of 12 (if available)</option></select></label>
+<label class="field">Delivery method<select id="delivery"><option>Courier delivery</option><option>Pickup</option></select></label>
+<label class="field">Payment preference<select id="payment"><option>UPI (confirm details on WhatsApp)</option><option>Cash on delivery (if available)</option><option>Pay at pickup</option></select></label>
+<label id="addressWrap" class="field full">Delivery address and PIN code<textarea id="address" name="address" rows="2" required placeholder="Enter full delivery address and PIN code"></textarea></label>
+<label class="field full">Notes (optional)<textarea name="notes" rows="2" placeholder="Any extra information"></textarea></label>
+<div class="field full"><div id="total" class="total">Estimated total: ₹220</div><div class="notice">Payment is not collected on this website. Confirm the payment method, delivery charge and final amount with the seller on WhatsApp before paying.</div></div>
+<button class="btn full" type="submit">Send order on WhatsApp</button>
+</form></div></section>
+<section id="about" data-page class="hidden"><div class="wrap"><h2 class="page-title">About Dude Imports Co.</h2><p class="sub" style="font-size:1.1rem;max-width:720px">Dude Imports Co. brings together imported drinks and interesting flavours. Browse the range, ask about a flavour you want, and order directly with us.</p><div class="stat-grid"><div class="stat"><b id="itemCount">5</b>Items listed</div><div class="stat"><b id="categoryCount">3</b>Categories</div><div class="stat"><b>WhatsApp</b>Direct ordering</div></div></div></section>
+<section id="admin" data-page class="hidden"><div class="wrap">
+<div id="loginPanel" class="panel" style="max-width:480px;margin:auto"><h2 class="page-title">Admin login</h2><p class="sub">First time? Create an admin PIN on this device.</p>
+<form id="loginForm" class="form-grid"><label class="field full">Admin PIN<input id="pin" type="password" inputmode="numeric" minlength="4" required placeholder="At least 4 digits"></label><button class="btn full" type="submit" id="loginButton">Set PIN / Log in</button></form><p class="notice" style="margin-top:15px">Demo protection only: this static website stores its PIN and settings in this browser. It is not secure enough for a public business admin system.</p></div>
+<div id="dashboard" class="hidden">
+<div class="admin-top"><div><h2 class="page-title">Admin dashboard</h2><p class="sub">Manage product names, prices and store contact settings on this device.</p></div><button class="btn small" id="logout">Log out</button></div>
+<div class="stat-grid"><div class="stat"><b id="adminItems">5</b>Products</div><div class="stat"><b id="adminCategories">3</b>Categories</div><div class="stat"><b>Local</b>Saved in browser</div></div>
+<div class="panel"><h3>Products and prices</h3><p class="sub">Edit a price and press Save changes. Removed products are not shown in the store.</p><div id="adminProducts" class="admin-list"></div><div class="actions" style="justify-content:flex-start;margin-top:18px"><button class="btn" id="saveProducts">Save changes</button><button class="btn light" id="addProduct">Add product</button></div></div>
+<div class="panel" style="margin-top:18px"><h3>Store settings</h3><div class="form-grid">
+<label class="field">WhatsApp number (country code + number)<input id="storePhone" placeholder="91XXXXXXXXXX"></label>
+<label class="field">UPI ID (optional)<input id="upiId" placeholder="yourname@upi"></label>
+<label class="field full">Delivery note<input id="deliveryNote" placeholder="Example: Delivery charge confirmed on WhatsApp"></label>
+</div><button class="btn" id="saveSettings" style="margin-top:15px">Save settings</button></div>
+<p class="notice" style="margin-top:18px">For a real online store, use a secure server-side admin login and a payment provider checkout. This demo only prepares a WhatsApp order; it does not process payments or store orders in a secure database.</p>
+</div></div></section>
+</main>
+<footer><strong>Dude Imports Co.</strong><a id="footerWhatsApp" href="https://wa.me/918300231336" target="_blank" rel="noopener">WhatsApp: +91 8300231336</a><p>Stock, final prices, payment and delivery are confirmed directly.</p></footer>
+<script>
+const DEFAULT_PHONE='918300231336';
+const defaultProducts=[
+{id:1,category:'monster',name:'Monster Ultra White',price:220,description:'Zero sugar, light citrus taste.',kind:'can',accent:'#d9e3e8'},
+{id:2,category:'monster',name:'Monster Mango Loco',price:240,description:'Juice blend with a mango kick.',kind:'can',accent:'#ffbd35'},
+{id:3,category:'redbull',name:'Red Bull Tropical',price:210,description:'Tropical fruit edition can.',kind:'slim',accent:'#f7c84a'},
+{id:4,category:'redbull',name:'Red Bull Watermelon',price:210,description:'Watermelon edition can.',kind:'slim',accent:'#e96b75'},
+{id:5,category:'others',name:'Mystery Drink Box',price:799,description:'An assorted pick of imported cans.',kind:'box',accent:'#e7a33a'}
+];
+const categories={monster:'Monster',redbull:'Red Bull',soft:'Soft drinks',others:'Others'};
+const $=id=>document.getElementById(id);
+let products=load('dudeProducts',defaultProducts),settings=load('dudeSettings',{phone:DEFAULT_PHONE,upi:'',deliveryNote:'Delivery charge confirmed on WhatsApp'}),loggedIn=false,filter='all';
+function load(key,fallback){try{const x=localStorage.getItem(key);return x?JSON.parse(x):structuredClone(fallback)}catch{return structuredClone(fallback)}}
+function save(key,val){localStorage.setItem(key,JSON.stringify(val))}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+function art(p){let body=p.kind==='box'?`<rect x="55" y="70" width="190" height="155" rx="18" fill="#${(p.accent||'#e7a33a').replace('#','')}"/><path d="M55 110h190M150 70v155" stroke="#fff" stroke-width="8" opacity=".7"/><text x="150" y="160" text-anchor="middle" font-size="22" font-weight="bold" fill="#10244a">MYSTERY</text>`:`<rect x="${p.kind==='slim'?105:85}" y="30" width="${p.kind==='slim'?90:130}" height="235" rx="${p.kind==='slim'?25:19}" fill="${p.accent||'#d9e3e8'}" stroke="#10244a" stroke-width="5"/><rect x="${p.kind==='slim'?112:92}" y="23" width="${p.kind==='slim'?76:116}" height="12" rx="5" fill="#aab5c2"/><path d="M${p.kind==='slim'?105:85} 95h${p.kind==='slim'?90:130}v72h-${p.kind==='slim'?90:130}z" fill="#10244a"/><text x="150" y="138" text-anchor="middle" font-size="${p.kind==='slim'?17:19}" font-weight="900" fill="#fff">${p.category==='monster'?'MONSTER':'RED BULL'}</text><text x="150" y="155" text-anchor="middle" font-size="10" fill="#fff">ENERGY</text><path d="M150 176l-13 27h13l-7 20 27-33h-15l8-14z" fill="#ffb52e"/>`;
+return `<svg viewBox="0 0 300 290" role="img" aria-label="${escapeHtml(p.name)} illustration"><ellipse cx="150" cy="258" rx="85" ry="12" fill="#10244a" opacity=".15"/>${body}</svg>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(filterKey=filter){filter=filterKey;const tabs=[['all','All'],...Object.entries(categories)];$('tabs').innerHTML=tabs.map(([k,v])=>`<button class="tab ${k===filter?'selected':''}" data-filter="${k}">${v}</button>`).join('');const shown=products.filter(p=>filter==='all'||p.category===filter);$('grid').innerHTML=shown.length?shown.map(p=>`<article class="product"><div class="product-art">${art(p)}</div><div class="product-body"><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description||'Imported drink selection.')}</p><div class="price-row"><span class="price">${money(p.price)}</span><button class="btn small" data-order="${p.id}">Order</button></div></div></article>`).join(''):'<p class="sub">No products in this category yet.</p>'}
+function fillOrder(){const cats=[...new Set(products.map(p=>p.category))];$('category').innerHTML=cats.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(categories[c]||c)}</option>`).join('');fillItems()}
+function fillItems(id){const cat=$('category').value;const list=products.filter(p=>p.category===cat);$('item').innerHTML=list.map(p=>`<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');if(id)$('item').value=id;updateTotal()}
+function selected(){return products.find(p=>p.id===Number($('item').value))||products[0]}
+function packCount(){const m=$('option').value.match(/Pack of (\d+)/);return m?Number(m[1]):1}
+function updateTotal(){const p=selected();if(!p){$('total').textContent='No products available';return}$('total').textContent='Estimated total: '+money(p.price*packCount()*Math.max(1,Number($('orderForm').elements.qty.value)||1))}
+function show(){const page=['home','catalog','order','about','admin'].includes(location.hash.slice(1))?location.hash.slice(1):'home';document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('hidden',s.id!==page));document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===page));window.scrollTo(0,0)}
+$('tabs').addEventListener('click',e=>{if(e.target.dataset.filter)render(e.target.dataset.filter)});
+$('grid').addEventListener('click',e=>{const id=Number(e.target.dataset.order);if(!id)return;const p=products.find(x=>x.id===id);if(!p)return;location.hash='order';setTimeout(()=>{$('category').value=p.category;fillItems(id)},0)});
+$('category').addEventListener('change',()=>fillItems());['item','option'].forEach(id=>$(id).addEventListener('change',updateTotal));$('orderForm').elements.qty.addEventListener('input',updateTotal);
+$('delivery').addEventListener('change',()=>{const courier=$('delivery').value==='Courier delivery';$('addressWrap').classList.toggle('hidden',!courier);$('address').required=courier});
+$('orderForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),p=selected();if(!p)return;const courier=$('delivery').value==='Courier delivery';const lines=['Hello Dude Imports Co., I would like to place an order.',`Name: ${f.get('name')}`,`Phone: ${f.get('phone')}`,`Item: ${p.name}`,`Quantity: ${f.get('qty')}`,`Pack option: ${$('option').value}`,`Delivery: ${$('delivery').value}`,`Payment preference: ${$('payment').value}`,courier?`Address: ${f.get('address')}`:'',f.get('notes')?`Notes: ${f.get('notes')}`:'',`Estimated total: ${money(p.price*packCount()*Math.max(1,Number(f.get('qty'))||1))} (delivery extra if applicable)`,settings.deliveryNote].filter(Boolean);const url=`https://wa.me/${settings.phone||DEFAULT_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;window.open(url,'_blank','noopener')});
+function renderAdmin(){ $('adminProducts').innerHTML=products.map(p=>`<div class="admin-row" data-id="${p.id}"><input class="admin-name" aria-label="Product name" value="${escapeHtml(p.name)}"><input class="admin-price" type="number" min="0" aria-label="Price in rupees" value="${Number(p.price)}"><select class="admin-category" aria-label="Category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${p.category===k?'selected':''}>${v}</option>`).join('')}</select><button class="btn small remove-product" type="button">Remove</button></div>`).join('');$('adminItems').textContent=products.length;$('adminCategories').textContent=new Set(products.map(p=>p.category)).size;$('storePhone').value=settings.phone;$('upiId').value=settings.upi;$('deliveryNote').value=settings.deliveryNote;$('itemCount').textContent=products.length;$('categoryCount').textContent=new Set(products.map(p=>p.category)).size}
+function showDashboard(){ $('loginPanel').classList.toggle('hidden',loggedIn);$('dashboard').classList.toggle('hidden',!loggedIn);if(loggedIn)renderAdmin()}
+$('adminNav').addEventListener('click',()=>{location.hash='admin';showDashboard()});
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();const pin=$('pin').value;const saved=localStorage.getItem('dudeAdminPin');if(!saved){if(!/^\d{4,}$/.test(pin)){alert('Please use at least 4 digits.');return}localStorage.setItem('dudeAdminPin',pin);alert('Admin PIN created on this device.');loggedIn=true}else if(pin===saved){loggedIn=true}else{alert('Incorrect PIN.');return}$('pin').value='';showDashboard()});
+$('logout').addEventListener('click',()=>{loggedIn=false;showDashboard()});
+$('adminProducts').addEventListener('click',e=>{const b=e.target.closest('.remove-product');if(!b)return;const id=Number(b.closest('.admin-row').dataset.id);products=products.filter(p=>p.id!==id);renderAdmin()});
+$('saveProducts').addEventListener('click',()=>{document.querySelectorAll('.admin-row').forEach(row=>{const p=products.find(x=>x.id===Number(row.dataset.id));if(p){p.name=row.querySelector('.admin-name').value.trim()||p.name;p.price=Math.max(0,Number(row.querySelector('.admin-price').value)||0);p.category=row.querySelector('.admin-category').value}});save('dudeProducts',products);render(filter);fillOrder();renderAdmin();alert('Products and prices saved on this device.')});
+$('addProduct').addEventListener('click',()=>{const name=prompt('New product name:');if(!name||!name.trim())return;const price=Number(prompt('Price in rupees:','200'));if(!Number.isFinite(price)||price<0)return;const category=prompt('Category: monster, redbull, soft, or others','others');if(!categories[category]){alert('Use monster, redbull, soft, or others.');return}products.push({id:Date.now(),category,name:name.trim(),price,description:'Imported drink selection.',kind:'can',accent:'#f7c84a'});save('dudeProducts',products);renderAdmin();render(filter);fillOrder()});
+$('saveSettings').addEventListener('click',()=>{const phone=$('storePhone').value.replace(/\D/g,'');if(phone.length<10){alert('Enter a valid WhatsApp number including country code.');return}settings={phone,upi:$('upiId').value.trim(),deliveryNote:$('deliveryNote').value.trim()};save('dudeSettings',settings);updateFooter();alert('Store settings saved.')});
+function updateFooter(){$('footerWhatsApp').href=`https://wa.me/${settings.phone||DEFAULT_PHONE}`;$('footerWhatsApp').textContent='WhatsApp: +'+(settings.phone||DEFAULT_PHONE)}
+window.addEventListener('hashchange',()=>{show();if(location.hash==='#admin')showDashboard()});
+products=products.filter(p=>!['Dr Pepper','Fanta Grape','1:64 Sports Car','1:24 Display Model'].includes(p.name));save('dudeProducts',products);
+render();fillOrder();renderAdmin();updateFooter();show();
+</script>
+</body></html>
